@@ -1,0 +1,183 @@
+{
+    "info": {
+        "name": "Order Execution Engine API",
+        "description": "Collection for Order Execution Engine with DEX routing and WebSocket updates",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/health",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "health"
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Execute Order (WebSocket)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Connection",
+                        "value": "Upgrade"
+                    },
+                    {
+                        "key": "Upgrade",
+                        "value": "websocket"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"tokenIn\": \"SOL\",\n  \"tokenOut\": \"USDC\",\n  \"amount\": 1.5,\n  \"userId\": \"user123\"\n}"
+                },
+                "url": {
+                    "raw": "ws://{{base_url}}/api/orders/execute",
+                    "protocol": "ws",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "orders",
+                        "execute"
+                    ]
+                },
+                "description": "Create and execute order with WebSocket for real-time status updates"
+            },
+            "response": []
+        },
+        {
+            "name": "Get Order by ID",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/api/orders/:orderId",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "orders",
+                        ":orderId"
+                    ],
+                    "variable": [
+                        {
+                            "key": "orderId",
+                            "value": "{{orderId}}",
+                            "description": "Order ID to retrieve"
+                        }
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "List Recent Orders",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/api/orders?limit=50",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "orders"
+                    ],
+                    "query": [
+                        {
+                            "key": "limit",
+                            "value": "50",
+                            "description": "Number of orders to return (max 100)"
+                        },
+                        {
+                            "key": "status",
+                            "value": "confirmed",
+                            "description": "Filter by status (optional)",
+                            "disabled": true
+                        }
+                    ]
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Get System Metrics",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/api/orders/metrics",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "orders",
+                        "metrics"
+                    ]
+                },
+                "description": "Get queue and WebSocket connection metrics"
+            },
+            "response": []
+        },
+        {
+            "name": "Submit Multiple Orders (Concurrent Test)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"tokenIn\": \"SOL\",\n  \"tokenOut\": \"USDC\",\n  \"amount\": {{$randomInt}}\n}"
+                },
+                "url": {
+                    "raw": "ws://{{base_url}}/api/orders/execute",
+                    "protocol": "ws",
+                    "host": [
+                        "{{base_url}}"
+                    ],
+                    "path": [
+                        "api",
+                        "orders",
+                        "execute"
+                    ]
+                },
+                "description": "Use Postman Runner to submit multiple orders concurrently"
+            },
+            "response": []
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "localhost:3000",
+            "type": "string"
+        },
+        {
+            "key": "orderId",
+            "value": "",
+            "type": "string"
+        }
+    ]
+}
